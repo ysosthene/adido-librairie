@@ -30,6 +30,19 @@ python3 -m http.server 8000
 Le site est configuré pour l'adresse de test indiquée dans `tools/site.json` et porte une balise
 `noindex` : les moteurs de recherche ne le référencent pas tant qu'il sert à la validation.
 
+**Site de test : <https://ysosthene.github.io/adido-librairie/>**
+
+Il est servi par GitHub Pages depuis la branche `gh-pages`, qui est une copie de `main`.
+Pour mettre le site de test à jour après une modification :
+
+```bash
+git push origin main
+git push origin main:gh-pages
+```
+
+On peut aussi régler GitHub Pages sur la branche `main` (*Settings → Pages*) puis supprimer `gh-pages` :
+un seul `git push` suffit alors.
+
 ## Passer en production
 
 1. Choisir le nom de domaine définitif et le brancher sur l'hébergeur (voir plus bas).
