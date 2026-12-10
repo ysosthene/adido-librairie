@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ysosthene.github.io/adido-librairie/sitemap.xml

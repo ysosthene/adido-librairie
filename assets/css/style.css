@@ -1,0 +1,749 @@
+/* ADIDO – Librairie familiale · feuille de style du site vitrine
+   Mobile d'abord. Deux seuils : 760 px (navigation / barre d'actions) et 900 px (accroche en deux colonnes). */
+
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("../fonts/manrope-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --vert: #174d3b;
+  --vert-sombre: #0f3528;
+  --vert-encre: #123b2d;
+  --vert-filet: #3f7461;
+  --vert-pale: #cfe0d8;
+  --or: #e3b04b;
+  --sable: #f6f2ea;
+  --blanc: #ffffff;
+  --filet: #e3ddd0;
+  --encre: #1d2a26;
+  --texte: #3c4a45;
+  --gris: #55625d;
+  --largeur: 70rem;
+  --marge: 1.5rem;
+  --rayon: 0.625rem;
+  --barre: 4.25rem; /* hauteur de la barre d'actions sur téléphone */
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 1rem;
+  /* évite que l'élément ciblé ou focalisé se retrouve sous la barre d'actions fixe */
+  scroll-padding-bottom: calc(var(--barre) + 1rem);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--sable);
+  color: var(--encre);
+  font-family: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+address {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+a {
+  color: var(--vert);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--vert-sombre);
+}
+
+:focus-visible {
+  outline: 3px solid var(--vert);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.bandeau :focus-visible,
+.accroche :focus-visible,
+.trouver :focus-visible,
+.pied :focus-visible {
+  outline-color: var(--or);
+}
+
+h1,
+h2,
+h3,
+.section-titre,
+.bouton {
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+.conteneur {
+  width: 100%;
+  max-width: var(--largeur);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--marge);
+  padding-right: var(--marge);
+}
+
+.evitement {
+  position: absolute;
+  left: 0.5rem;
+  top: -4rem;
+  z-index: 20;
+  padding: 0.75rem 1rem;
+  background: var(--blanc);
+  color: var(--vert);
+  font-weight: 700;
+  border-radius: var(--rayon);
+}
+
+.evitement:focus {
+  top: 0.5rem;
+}
+
+.visuellement-cache {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Bandeau et en-tête ---------- */
+
+.bandeau {
+  background: var(--vert-sombre);
+  color: var(--blanc);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.bandeau .conteneur {
+  padding-top: 0.5625rem;
+  padding-bottom: 0.5625rem;
+}
+
+.entete {
+  background: var(--blanc);
+  border-bottom: 1px solid var(--filet);
+}
+
+.entete .conteneur {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-top: 0.875rem;
+  padding-bottom: 0.875rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  color: var(--encre);
+  text-decoration: none;
+}
+
+.logo:hover {
+  color: var(--encre);
+}
+
+.logo svg {
+  flex: none;
+  width: 2.625rem;
+  height: 2.625rem;
+}
+
+.logo-texte {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1875rem;
+  line-height: 1;
+}
+
+.logo-nom {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.logo-baseline {
+  color: var(--gris);
+  font-size: 0.78125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.navigation {
+  display: none;
+}
+
+.navigation ul {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.navigation a {
+  display: block;
+  color: var(--encre);
+  font-size: 0.96875rem;
+  font-weight: 600;
+  line-height: 2.75rem;
+  text-decoration: none;
+}
+
+.navigation a:hover {
+  color: var(--vert);
+  text-decoration: underline;
+}
+
+.navigation .telephone {
+  color: var(--vert);
+  font-weight: 800;
+}
+
+/* ---------- Boutons ---------- */
+
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 3.5rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--rayon);
+  font-size: 1.09375rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+}
+
+.bouton svg {
+  flex: none;
+  width: 1.3125rem;
+  height: 1.3125rem;
+}
+
+.bouton-principal {
+  width: 100%;
+  max-width: 21.25rem;
+  background: var(--or);
+  color: var(--vert-encre);
+}
+
+.bouton-principal:hover {
+  background: #eec062;
+  color: var(--vert-encre);
+}
+
+.bouton-clair {
+  background: var(--blanc);
+  color: var(--vert);
+}
+
+.bouton-clair:hover {
+  background: var(--sable);
+  color: var(--vert-sombre);
+}
+
+/* ---------- Accroche ---------- */
+
+.accroche {
+  background: var(--vert);
+  color: var(--blanc);
+}
+
+.accroche .conteneur {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+  padding-top: 1.5rem;
+  padding-bottom: 3rem;
+}
+
+.accroche-texte {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+.surtitre {
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.accroche .surtitre {
+  display: none;
+  color: var(--or);
+}
+
+h1 {
+  font-size: clamp(2.2rem, 1rem + 4.2vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.chapo {
+  max-width: 32em;
+  font-size: 1.15625rem;
+  line-height: 1.55;
+}
+
+.accroche-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  width: 100%;
+  padding-top: 0.25rem;
+}
+
+.accroche-actions .lien {
+  color: var(--blanc);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 2.75rem;
+}
+
+.note {
+  color: var(--gris);
+  font-size: 0.90625rem;
+}
+
+.accroche .note {
+  color: var(--vert-pale);
+}
+
+.accroche img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 0.875rem;
+}
+
+/* ---------- Repères ---------- */
+
+.reperes {
+  background: var(--blanc);
+  border-top: 1px solid var(--filet);
+  border-bottom: 1px solid var(--filet);
+}
+
+.reperes ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(17.5rem, 100%), 1fr));
+  gap: 0.75rem 2rem;
+  padding-top: 1.375rem;
+  padding-bottom: 1.375rem;
+  font-size: 0.96875rem;
+  font-weight: 600;
+}
+
+.reperes li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+}
+
+.reperes svg {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.1875rem;
+  color: var(--vert);
+}
+
+/* ---------- Sections ---------- */
+
+.section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.75rem;
+  padding-top: 4rem;
+}
+
+.section-derniere {
+  padding-bottom: 4rem;
+}
+
+.section-titre {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.section-titre .surtitre {
+  color: var(--vert);
+}
+
+h2 {
+  font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+h3 {
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+/* Étapes */
+
+.etapes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(15.625rem, 100%), 1fr));
+  gap: 2rem 2.5rem;
+  width: 100%;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  background: var(--blanc);
+  border: 1px solid var(--filet);
+  border-radius: 1rem;
+}
+
+.etapes li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.625rem;
+}
+
+.etapes h3 {
+  font-size: 1.21875rem;
+}
+
+.etapes p,
+.rayons p {
+  color: var(--texte);
+}
+
+.etape-numero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.375rem;
+  height: 2.375rem;
+  background: var(--or);
+  color: var(--vert-encre);
+  border-radius: 50%;
+  font-size: 1.0625rem;
+  font-weight: 800;
+}
+
+.section-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.875rem 1.75rem;
+  width: 100%;
+}
+
+.section-actions .note {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
+/* Rayons */
+
+.rayons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(17.5rem, 100%), 1fr));
+  gap: 2rem 2.5rem;
+  width: 100%;
+}
+
+.rayons > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  padding-top: 1.25rem;
+  border-top: 3px solid var(--vert);
+}
+
+.rayons h3 {
+  font-size: 1.3125rem;
+}
+
+/* ---------- Nous trouver ---------- */
+
+.trouver {
+  background: var(--vert);
+  color: var(--blanc);
+}
+
+.trouver .conteneur {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding-top: 4rem;
+  padding-bottom: 2rem;
+}
+
+.trouver-grille {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 2.5rem 4rem;
+}
+
+.trouver-infos {
+  flex: 3 1 22.5rem;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+
+.trouver-photo {
+  flex: 2 1 17.5rem;
+  min-width: 0;
+}
+
+.trouver-photo img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 0.875rem;
+}
+
+.adresse {
+  font-size: 1.3125rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.adresse .repere {
+  display: block;
+  color: var(--or);
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.telephone-grand {
+  display: block;
+  color: var(--blanc);
+  font-size: 2.125rem;
+  font-size: min(2.125rem, 9.5vw);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 2.875rem;
+  text-decoration: none;
+}
+
+.telephone-grand:hover {
+  color: var(--or);
+}
+
+.telephone-legende {
+  color: var(--vert-pale);
+  font-size: 0.90625rem;
+}
+
+.horaires {
+  width: 100%;
+  max-width: 26.25rem;
+  border-collapse: collapse;
+  border-bottom: 1px solid var(--vert-filet);
+}
+
+.horaires th,
+.horaires td {
+  padding: 0.6875rem 0;
+  border-top: 1px solid var(--vert-filet);
+  text-align: left;
+}
+
+.horaires th {
+  font-weight: 500;
+}
+
+.horaires td {
+  font-weight: 800;
+  text-align: right;
+}
+
+.pied {
+  /* réserve la place de la barre d'actions fixe, pour qu'elle ne masque pas la dernière ligne */
+  padding-bottom: calc(var(--barre) + env(safe-area-inset-bottom, 0px));
+  background: var(--vert);
+  color: var(--vert-pale);
+  font-size: 0.90625rem;
+}
+
+.pied p {
+  padding-top: 1.5rem;
+  padding-bottom: 2.5rem;
+  border-top: 1px solid var(--vert-filet);
+}
+
+.pied a {
+  color: var(--vert-pale);
+}
+
+/* ---------- Barre d'actions (téléphone) ---------- */
+
+.barre {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.625rem 0.75rem calc(0.625rem + env(safe-area-inset-bottom, 0px));
+  background: var(--blanc);
+  border-top: 1px solid var(--filet);
+}
+
+.barre a {
+  /* une seule rangée, même sur un écran de 320 px ou avec un texte agrandi */
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0 0.125rem;
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: anywhere;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  border: 1.5px solid var(--vert);
+  border-radius: var(--rayon);
+  color: var(--vert);
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.barre .barre-whatsapp {
+  flex-grow: 1.4;
+  background: var(--or);
+  border-color: var(--or);
+  color: var(--vert-encre);
+  font-weight: 800;
+}
+
+/* ---------- Page 404 ---------- */
+
+.introuvable {
+  min-height: 60vh;
+  justify-content: center;
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+}
+
+/* ---------- À partir de 760 px ---------- */
+
+@media (min-width: 47.5em) {
+  html {
+    scroll-padding-bottom: 0;
+  }
+
+  .pied {
+    padding-bottom: 0;
+  }
+
+  .navigation {
+    display: block;
+  }
+
+  .barre {
+    display: none;
+  }
+
+  .accroche .surtitre {
+    display: block;
+  }
+
+  .accroche .conteneur {
+    padding-top: clamp(2.5rem, 5.6vw, 4.5rem);
+    padding-bottom: clamp(2.5rem, 5.6vw, 4.5rem);
+  }
+
+  .section {
+    padding-top: clamp(4rem, 6.4vw, 5rem);
+  }
+
+  .section-derniere {
+    padding-bottom: clamp(4rem, 6.4vw, 5rem);
+  }
+
+  .trouver .conteneur {
+    padding-top: clamp(4rem, 6.4vw, 5rem);
+    padding-bottom: 2.5rem;
+  }
+}
+
+/* ---------- À partir de 900 px ---------- */
+
+@media (min-width: 56.25em) {
+  .accroche .conteneur {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 3.5rem;
+  }
+}
+
+@media print {
+  .barre,
+  .navigation,
+  .evitement {
+    display: none;
+  }
+
+  .pied {
+    padding-bottom: 0;
+  }
+}

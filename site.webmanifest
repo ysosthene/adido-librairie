@@ -1,0 +1,15 @@
+{
+  "name": "ADIDO – Librairie familiale",
+  "short_name": "ADIDO",
+  "description": "Librairie familiale à Baobab, Dakar : livres, fournitures scolaires, impression.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#f6f2ea",
+  "theme_color": "#174d3b",
+  "icons": [
+    { "src": "assets/img/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "assets/img/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
